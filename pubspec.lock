@@ -78,6 +78,14 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "6.0.0"
+  flutter_multiple_loaders:
+    dependency: "direct main"
+    description:
+      name: flutter_multiple_loaders
+      sha256: "9d8228f2247ed10c98217e39cd9adb3bd58c90d649814b6790c50daa13360ec7"
+      url: "https://pub.dev"
+    source: hosted
+    version: "1.0.4"
   flutter_test:
     dependency: "direct dev"
     description: flutter

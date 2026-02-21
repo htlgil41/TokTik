@@ -17,7 +17,7 @@ class MyApp extends StatelessWidget {
       providers: [
         ChangeNotifierProvider(
           lazy: false,
-          create: (context) => VideoProvider(),
+          create: (context) => VideoProvider()..loadsVideos(),
         ),
       ],
       child: MaterialApp(
