@@ -1,4 +1,4 @@
-![Chat Screen](/caps/portada.png)
+![Toktik portada](/caps/portada.png)
 
 # TokTik
 
