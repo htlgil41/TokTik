@@ -1,4 +1,4 @@
-![Toktik portada](/caps/portada.png)
+![Toktik portada](https://technobrains.io/wp-content/uploads/2021/07/flutter-Featured-Blog-Image2.jpg)
 
 # TokTik
 
