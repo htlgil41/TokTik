@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:toktik/config/themes/main_theme.dart';
+import 'package:toktik/presentations/screens/vide_player_screen.dart';
 
 void main() {
   runApp(const MyApp());
@@ -13,7 +14,7 @@ class MyApp extends StatelessWidget {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
       theme: MainTheme().theme(),
-      home: Scaffold(body: Text("Hola")),
+      home: Scaffold(body: VidePlayerScreen()),
     );
   }
 }
