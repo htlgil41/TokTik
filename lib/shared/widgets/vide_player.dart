@@ -3,9 +3,20 @@ import 'package:flutter_multiple_loaders/flutter_multiple_loaders.dart';
 import 'package:video_player/video_player.dart';
 
 class VideoViewPlayer extends StatefulWidget {
-  const VideoViewPlayer({super.key, required this.tittle});
+  const VideoViewPlayer({
+    super.key,
+    required this.url,
+    required this.tittle,
+    required this.descriptionvideo,
+    required this.likes,
+    required this.commenst,
+  });
 
+  final String url;
   final String tittle;
+  final String descriptionvideo;
+  final int? likes;
+  final int? commenst;
 
   @override
   State<VideoViewPlayer> createState() => _VideoViewPlayerState();
@@ -19,7 +30,7 @@ class _VideoViewPlayerState extends State<VideoViewPlayer> {
   void initState() {
     super.initState();
 
-    _controller = VideoPlayerController.asset("assets/")
+    _controller = VideoPlayerController.asset(widget.url)
       ..setLooping(true)
       ..setVolume(0)
       ..play();
@@ -41,10 +52,13 @@ class _VideoViewPlayerState extends State<VideoViewPlayer> {
           return Center(child: SpinnerLoader());
         }
 
-        return Center(
-          child: AspectRatio(
-            aspectRatio: _controller.value.aspectRatio,
-            child: VideoPlayer(_controller),
+        return AspectRatio(
+          aspectRatio: _controller.value.aspectRatio,
+          child: Stack(
+            children: [
+              Container(decoration: const BoxDecoration(color: Colors.amber)),
+              Center(child: VideoPlayer(_controller)),
+            ],
           ),
         );
       },
