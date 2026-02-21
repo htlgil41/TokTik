@@ -22,6 +22,21 @@ class VidePlayerScreen extends StatelessWidget {
               final video = videosProvider.videosLoaded[index];
               return Stack(
                 children: [
+                  SizedBox.expand(
+                    child: Container(
+                      decoration: BoxDecoration(
+                        color: const Color.fromARGB(255, 12, 12, 12),
+                        gradient: LinearGradient(
+                          begin: Alignment.topCenter,
+                          end: Alignment.bottomCenter,
+                          colors: [
+                            Colors.transparent,
+                            const Color.fromARGB(17, 242, 242, 242),
+                          ],
+                        ),
+                      ),
+                    ),
+                  ),
                   //Videos
                   SizedBox.expand(
                     child: VideoViewPlayer(
