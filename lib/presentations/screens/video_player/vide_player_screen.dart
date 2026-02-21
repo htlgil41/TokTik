@@ -44,7 +44,7 @@ class VidePlayerScreen extends StatelessWidget {
                       ),
                       child: Padding(
                         padding: EdgeInsetsGeometry.all(8),
-                        child: BotonesVideoPlayer(),
+                        child: BotonesVideoPlayer(likes: 0, comments: 0),
                       ),
                     ),
                   ),
