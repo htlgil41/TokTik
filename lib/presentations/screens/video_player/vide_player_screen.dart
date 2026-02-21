@@ -24,7 +24,7 @@ class VidePlayerScreen extends StatelessWidget {
                 children: [
                   //Videos
                   SizedBox.expand(
-                    child: VidePlayer(tittle: "video numero $index"),
+                    child: VideoViewPlayer(tittle: "video numero $index"),
                   ),
                   // Gradiant
                   Positioned.fill(
