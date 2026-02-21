@@ -8,15 +8,11 @@ class VideoViewPlayer extends StatefulWidget {
     required this.url,
     required this.tittle,
     required this.descriptionvideo,
-    required this.likes,
-    required this.commenst,
   });
 
   final String url;
   final String tittle;
   final String descriptionvideo;
-  final int? likes;
-  final int? commenst;
 
   @override
   State<VideoViewPlayer> createState() => _VideoViewPlayerState();
@@ -54,7 +50,7 @@ class _VideoViewPlayerState extends State<VideoViewPlayer> {
         }
 
         return GestureDetector(
-          onDoubleTap: () {
+          onTap: () {
             if (_controller.value.isPlaying) {
               setState(() {
                 _controller.pause();

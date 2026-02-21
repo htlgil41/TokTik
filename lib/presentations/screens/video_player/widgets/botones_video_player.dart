@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:toktik/helpers/format_number.dart';
 
 class BotonesVideoPlayer extends StatelessWidget {
   const BotonesVideoPlayer({
@@ -31,7 +32,7 @@ class BotonesVideoPlayer extends StatelessWidget {
                 autofocus: true,
               ),
             ),
-            Text("$likes"),
+            Text(formateHuman(likes)),
           ],
         ),
         Column(
@@ -50,7 +51,7 @@ class BotonesVideoPlayer extends StatelessWidget {
                 autofocus: true,
               ),
             ),
-            Text("$comments"),
+            Text(formateHuman(comments)),
           ],
         ),
         Column(

@@ -28,8 +28,6 @@ class VidePlayerScreen extends StatelessWidget {
                       url: video.url,
                       tittle: video.tittle,
                       descriptionvideo: video.descriptionvideo,
-                      likes: video.likes,
-                      commenst: video.commenst,
                     ),
                   ),
                   // Gradiant
@@ -44,7 +42,10 @@ class VidePlayerScreen extends StatelessWidget {
                       ),
                       child: Padding(
                         padding: EdgeInsetsGeometry.all(8),
-                        child: BotonesVideoPlayer(likes: 0, comments: 0),
+                        child: BotonesVideoPlayer(
+                          likes: video.likes ?? 0,
+                          comments: video.commenst ?? 0,
+                        ),
                       ),
                     ),
                   ),
