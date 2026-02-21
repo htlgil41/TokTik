@@ -27,7 +27,10 @@ El proyecto se centró en la implementación de patrones escalables y componente
 
 ## Despliegue Local
 
-Sigue estos pasos para ejecutar el entorno de desarrollo:
+Sigue estos pasos para ejecutar el entorno de desarrollo pero antes
+debes agregar los videos en el directorio **/toktik/assets/videos/**
+y configurar sus datos en el DataSource local hubicado en 
+**/toktik/lib/shared/data/data_videos.dart**:
 
 1.  **Clonación del repositorio:**
     ```bash
