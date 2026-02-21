@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+import 'package:toktik/presentations/providers/video_provider.dart';
 import 'package:toktik/presentations/screens/video_player/widgets/botones_video_player.dart';
 import 'package:toktik/shared/widgets/vide_player.dart';
 
@@ -7,16 +9,18 @@ class VidePlayerScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final videosProvider = context.watch<VideoProvider>();
     final size = MediaQuery.of(context).size;
     return PageView.builder(
       physics: ScrollPhysics(),
       scrollDirection: Axis.vertical,
-      itemCount: 4,
+      itemCount: videosProvider.videosLoaded.length,
       itemBuilder: (context, index) {
+        final video = videosProvider.videosLoaded[index];
         return Stack(
           children: [
             //Videos
-            SizedBox.expand(child: VidePlayer()),
+            SizedBox.expand(child: VidePlayer(tittle: "video numero $index")),
             // Gradiant
             Positioned.fill(
               child: Container(
