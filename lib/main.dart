@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 import 'package:toktik/config/themes/main_theme.dart';
+import 'package:toktik/presentations/providers/video_provider.dart';
 import 'package:toktik/presentations/screens/video_player/vide_player_screen.dart';
 
 void main() {
@@ -11,10 +13,18 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      debugShowCheckedModeBanner: false,
-      theme: MainTheme().theme(),
-      home: Scaffold(body: VidePlayerScreen()),
+    return MultiProvider(
+      providers: [
+        ChangeNotifierProvider(
+          lazy: false,
+          create: (context) => VideoProvider(),
+        ),
+      ],
+      child: MaterialApp(
+        debugShowCheckedModeBanner: false,
+        theme: MainTheme().theme(),
+        home: Scaffold(body: VidePlayerScreen()),
+      ),
     );
   }
 }
