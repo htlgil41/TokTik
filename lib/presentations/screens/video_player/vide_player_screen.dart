@@ -33,28 +33,13 @@ class VidePlayerScreen extends StatelessWidget {
                     ),
                   ),
                   // Gradiant
-                  Positioned.fill(
-                    child: Container(
-                      decoration: const BoxDecoration(
-                        color: Colors.redAccent,
-                        gradient: LinearGradient(
-                          begin: Alignment.topCenter,
-                          end: Alignment.bottomCenter,
-                          colors: [
-                            Colors.transparent,
-                            Color.fromARGB(151, 73, 73, 73),
-                          ],
-                        ),
-                      ),
-                    ),
-                  ),
                   //Botones
                   Positioned(
-                    right: 20,
-                    bottom: (size.height * 0.5 / 1.399999),
+                    right: 10,
+                    bottom: 15,
                     child: Container(
                       decoration: BoxDecoration(
-                        color: const Color.fromARGB(20, 254, 254, 254),
+                        color: const Color.fromARGB(189, 55, 55, 55),
                         borderRadius: BorderRadius.circular(50),
                       ),
                       child: Padding(
@@ -65,22 +50,20 @@ class VidePlayerScreen extends StatelessWidget {
                   ),
                   //Descripcion
                   Positioned(
-                    bottom: 10,
-                    left: 0,
+                    bottom: 15,
+                    left: 10,
                     child: SizedBox(
-                      height: size.height * 0.21,
-                      width: size.width,
+                      height: 110,
+                      width: size.width * 0.7,
                       child: Container(
-                        padding: const EdgeInsets.all(10),
+                        padding: const EdgeInsets.all(15),
                         decoration: BoxDecoration(
-                          border: Border.all(
-                            color: const Color.fromARGB(36, 243, 243, 243),
-                          ),
+                          color: const Color.fromARGB(189, 55, 55, 55),
                           borderRadius: BorderRadius.circular(25),
                         ),
                         child: SingleChildScrollView(
                           child: Text(
-                            'Este es un ejemplo de un texto muy largo ' * 50,
+                            video.descriptionvideo,
                             textAlign: TextAlign.justify,
                             style: TextStyle(
                               fontSize: 17,

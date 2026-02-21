@@ -11,7 +11,7 @@ class BotonesVideoPlayer extends StatelessWidget {
         Container(
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(50),
-            color: const Color.fromARGB(43, 94, 94, 94),
+            color: const Color.fromARGB(189, 55, 55, 55),
           ),
           child: IconButton(
             onPressed: () {},
@@ -24,7 +24,7 @@ class BotonesVideoPlayer extends StatelessWidget {
         Container(
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(50),
-            color: const Color.fromARGB(43, 94, 94, 94),
+            color: const Color.fromARGB(189, 55, 55, 55),
           ),
           child: IconButton(
             onPressed: () {},
@@ -37,7 +37,7 @@ class BotonesVideoPlayer extends StatelessWidget {
         Container(
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(50),
-            color: const Color.fromARGB(43, 94, 94, 94),
+            color: const Color.fromARGB(189, 55, 55, 55),
           ),
           child: IconButton(
             onPressed: () {},

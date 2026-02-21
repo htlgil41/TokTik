@@ -32,7 +32,7 @@ class _VideoViewPlayerState extends State<VideoViewPlayer> {
 
     _controller = VideoPlayerController.asset(widget.url)
       ..setLooping(true)
-      ..setVolume(0)
+      ..setVolume(1)
       ..play();
     _initializeVideoPlayerFuture = _controller.initialize();
   }
@@ -52,13 +52,14 @@ class _VideoViewPlayerState extends State<VideoViewPlayer> {
           return Center(child: SpinnerLoader());
         }
 
-        return AspectRatio(
-          aspectRatio: _controller.value.aspectRatio,
-          child: Stack(
-            children: [
-              Container(decoration: const BoxDecoration(color: Colors.amber)),
-              Center(child: VideoPlayer(_controller)),
-            ],
+        return SizedBox.expand(
+          child: FittedBox(
+            fit: BoxFit.contain,
+            child: SizedBox(
+              width: _controller.value.size.width,
+              height: _controller.value.size.height,
+              child: VideoPlayer(_controller),
+            ),
           ),
         );
       },
