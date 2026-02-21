@@ -8,7 +8,7 @@ class VideoProvider extends ChangeNotifier {
   List<VideoEntity> videosLoaded = [];
 
   Future<void> loadsVideos() async {
-    //await Future.delayed(const Duration(seconds: 3));
+    await Future.delayed(const Duration(seconds: 3));
     final List<VideoEntity> videos = listVideoData
         .map((element) => VideoModel.fromMap(element).getEntity())
         .toList();
