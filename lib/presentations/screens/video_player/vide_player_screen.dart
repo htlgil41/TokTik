@@ -64,7 +64,7 @@ class VidePlayerScreen extends StatelessWidget {
                         child: SingleChildScrollView(
                           child: Text(
                             video.descriptionvideo,
-                            textAlign: TextAlign.justify,
+                            textAlign: TextAlign.start,
                             style: TextStyle(
                               fontSize: 17,
                               fontWeight: FontWeight.w600,

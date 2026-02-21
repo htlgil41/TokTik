@@ -23,6 +23,7 @@ class VideoViewPlayer extends StatefulWidget {
 }
 
 class _VideoViewPlayerState extends State<VideoViewPlayer> {
+  bool isplay = true;
   late VideoPlayerController _controller;
   late Future<void> _initializeVideoPlayerFuture;
 
@@ -52,13 +53,52 @@ class _VideoViewPlayerState extends State<VideoViewPlayer> {
           return Center(child: SpinnerLoader());
         }
 
-        return SizedBox.expand(
-          child: FittedBox(
-            fit: BoxFit.contain,
-            child: SizedBox(
-              width: _controller.value.size.width,
-              height: _controller.value.size.height,
-              child: VideoPlayer(_controller),
+        return GestureDetector(
+          onDoubleTap: () {
+            if (_controller.value.isPlaying) {
+              setState(() {
+                _controller.pause();
+                isplay = false;
+              });
+              return;
+            }
+
+            setState(() {
+              _controller.play();
+              isplay = true;
+            });
+          },
+          child: SizedBox.expand(
+            child: FittedBox(
+              fit: BoxFit.contain,
+              child: SizedBox(
+                width: _controller.value.size.width,
+                height: _controller.value.size.height,
+                child: Stack(
+                  children: [
+                    VideoPlayer(_controller),
+                    isplay
+                        ? Container()
+                        : Center(
+                            child: Container(
+                              decoration: BoxDecoration(
+                                color: const Color.fromARGB(28, 255, 255, 255),
+                                borderRadius: BorderRadius.circular(100),
+                              ),
+                              child: IconButton(
+                                onPressed: () {
+                                  setState(() {
+                                    _controller.play();
+                                    isplay = true;
+                                  });
+                                },
+                                icon: Icon(Icons.play_circle_fill, size: 120),
+                              ),
+                            ),
+                          ),
+                  ],
+                ),
+              ),
             ),
           ),
         );
