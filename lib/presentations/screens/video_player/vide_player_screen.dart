@@ -17,15 +17,26 @@ class VidePlayerScreen extends StatelessWidget {
           children: [
             //Videos
             SizedBox.expand(child: VidePlayer()),
-
             // Gradiant
-
-            //Descripcion
-
+            Positioned.fill(
+              child: Container(
+                decoration: const BoxDecoration(
+                  color: Colors.redAccent,
+                  gradient: LinearGradient(
+                    begin: Alignment.topCenter,
+                    end: Alignment.bottomCenter,
+                    colors: [
+                      Colors.transparent,
+                      Color.fromARGB(151, 73, 73, 73),
+                    ],
+                  ),
+                ),
+              ),
+            ),
             //Botones
             Positioned(
               right: 20,
-              bottom: (size.height * 0.5) / 5,
+              bottom: (size.height * 0.5 / 1.399999),
               child: Container(
                 decoration: BoxDecoration(
                   color: const Color.fromARGB(20, 254, 254, 254),
@@ -34,6 +45,35 @@ class VidePlayerScreen extends StatelessWidget {
                 child: Padding(
                   padding: EdgeInsetsGeometry.all(8),
                   child: BotonesVideoPlayer(),
+                ),
+              ),
+            ),
+            //Descripcion
+            Positioned(
+              bottom: 10,
+              left: 0,
+              child: SizedBox(
+                height: size.height * 0.21,
+                width: size.width,
+                child: Container(
+                  padding: const EdgeInsets.all(10),
+                  decoration: BoxDecoration(
+                    border: Border.all(
+                      color: const Color.fromARGB(36, 243, 243, 243),
+                    ),
+                    borderRadius: BorderRadius.circular(25),
+                  ),
+                  child: SingleChildScrollView(
+                    child: Text(
+                      'Este es un ejemplo de un texto muy largo ' * 50,
+                      textAlign: TextAlign.justify,
+                      style: TextStyle(
+                        fontSize: 17,
+                        fontWeight: FontWeight.w600,
+                        letterSpacing: 1.8,
+                      ),
+                    ),
+                  ),
                 ),
               ),
             ),
